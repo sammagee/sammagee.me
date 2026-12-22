@@ -16,6 +16,10 @@
     margin-top: 2rem;
   }
 
+  .post-body > img {
+    margin-block: 1.5rem;
+  }
+
   .post-body > :where(h2, h3, h4) + * {
     margin-top: 0.75rem;
   }

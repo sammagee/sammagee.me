@@ -2,14 +2,22 @@ import type { InferGetStaticPropsType } from 'next'
 
 import { Home } from '@/components/home'
 import { listPosts } from '@/lib/posts'
+import { listProjects } from '@/lib/projects'
 
 export default function IndexPage({
+  projects,
   posts,
   builtAt,
 }: InferGetStaticPropsType<typeof getStaticProps>) {
-  return <Home posts={posts} builtAt={builtAt} />
+  return <Home projects={projects} posts={posts} builtAt={builtAt} />
 }
 
 export function getStaticProps() {
-  return { props: { posts: listPosts(), builtAt: Date.now() } }
+  return {
+    props: {
+      projects: listProjects(),
+      posts: listPosts(),
+      builtAt: Date.now(),
+    },
+  }
 }

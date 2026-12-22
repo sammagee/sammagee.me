@@ -23,6 +23,10 @@ export function postPath(slug: string) {
   return `/thoughts/${slug}`
 }
 
+export function projectPath(slug: string) {
+  return `/work/${slug}`
+}
+
 export function titleTransition(path: string) {
   return `title${path.replaceAll('/', '-')}`
 }
