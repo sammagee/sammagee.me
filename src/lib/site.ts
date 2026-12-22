@@ -23,6 +23,6 @@ export function postPath(slug: string) {
   return `/thoughts/${slug}`
 }
 
-export function postTitleTransition(slug: string) {
-  return `post-title-${slug}`
+export function titleTransition(path: string) {
+  return `title${path.replaceAll('/', '-')}`
 }

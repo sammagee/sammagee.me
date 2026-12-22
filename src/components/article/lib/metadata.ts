@@ -1,8 +1,7 @@
-import type { PostMeta } from '@/lib/posts'
+import type { ContentMeta } from '@/lib/content'
 import {
   NAME,
   PERSON_ID,
-  postPath,
   serializeJsonLd,
   SITE_ORIGIN,
   SITE_URL,
@@ -11,18 +10,24 @@ import {
   X_HANDLE,
 } from '@/lib/site'
 
-export function postUrl(slug: string) {
-  return `${SITE_ORIGIN}${postPath(slug)}`
+export interface ArticlePage {
+  meta: ContentMeta
+  path: string
+  schemaType: 'Article' | 'BlogPosting'
 }
 
-export function pageTitle(meta: PostMeta) {
+export function pageUrl(path: string) {
+  return `${SITE_ORIGIN}${path}`
+}
+
+export function pageTitle(meta: ContentMeta) {
   return `${meta.title} – ${NAME}`
 }
 
-export function openGraph(meta: PostMeta) {
+export function openGraph({ meta, path }: ArticlePage) {
   return {
     'og:type': 'article',
-    'og:url': postUrl(meta.slug),
+    'og:url': pageUrl(path),
     'og:site_name': NAME,
     'og:locale': 'en_US',
     'og:title': meta.title,
@@ -37,7 +42,7 @@ export function openGraph(meta: PostMeta) {
   }
 }
 
-export function twitter(meta: PostMeta) {
+export function twitter(meta: ContentMeta) {
   return {
     'twitter:card': 'summary_large_image',
     'twitter:site': X_HANDLE,
@@ -49,12 +54,12 @@ export function twitter(meta: PostMeta) {
   }
 }
 
-export function structuredData(meta: PostMeta) {
-  const url = postUrl(meta.slug)
+export function structuredData({ meta, path, schemaType }: ArticlePage) {
+  const url = pageUrl(path)
   return serializeJsonLd({
     '@context': 'https://schema.org',
-    '@type': 'BlogPosting',
-    '@id': `${url}#post`,
+    '@type': schemaType,
+    '@id': `${url}#article`,
     url,
     mainEntityOfPage: url,
     headline: meta.title,

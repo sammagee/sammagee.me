@@ -1,11 +1,9 @@
-import { ViewTransition } from 'react'
-
-import { PostLink } from '@/components/link-preview'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/tooltip'
-import type { PostMeta } from '@/lib/posts'
-import { postPath, postTitleTransition } from '@/lib/site'
+import type { ContentMeta } from '@/lib/content'
+import { postPath } from '@/lib/site'
 
 import { useRelativeTime } from './hooks/use-relative-time'
+import { PageRow } from './page-row'
 
 const FULL_DATE = new Intl.DateTimeFormat('en-US', {
   weekday: 'long',
@@ -19,7 +17,7 @@ export function ThoughtsSection({
   posts,
   builtAt,
 }: {
-  posts: PostMeta[]
+  posts: ContentMeta[]
   builtAt: number
 }) {
   if (!posts.length) return null
@@ -37,22 +35,12 @@ export function ThoughtsSection({
   )
 }
 
-function PostRow({ post, builtAt }: { post: PostMeta; builtAt: number }) {
+function PostRow({ post, builtAt }: { post: ContentMeta; builtAt: number }) {
   const age = useRelativeTime(post.date, builtAt)
   return (
-    <ViewTransition name={postTitleTransition(post.slug)}>
-      <li>
-        <PostLink
-          href={postPath(post.slug)}
-          title={post.title}
-          subtitle={post.subtitle}
-          className="rounded-sm text-gray-1100 no-underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gray-1200"
-        >
-          <span className="font-medium">{post.title}</span>{' '}
-          <RelativeDate date={post.date} age={age} />
-        </PostLink>
-      </li>
-    </ViewTransition>
+    <PageRow page={post} href={postPath(post.slug)}>
+      <RelativeDate date={post.date} age={age} />
+    </PageRow>
   )
 }
 

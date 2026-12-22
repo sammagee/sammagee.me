@@ -1,6 +1,6 @@
 import { SiteHeader } from '@/components/site-header'
 import { SiteLayout } from '@/components/site-layout'
-import type { PostMeta } from '@/lib/posts'
+import type { ContentMeta } from '@/lib/content'
 
 import { HomeHead } from './home-head'
 import { MoreSection } from './more-section'
@@ -11,7 +11,7 @@ export function Home({
   posts,
   builtAt,
 }: {
-  posts: PostMeta[]
+  posts: ContentMeta[]
   builtAt: number
 }) {
   return (

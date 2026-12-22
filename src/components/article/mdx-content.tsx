@@ -2,12 +2,12 @@ import { ArrowUpRight } from 'lucide-react'
 import Link from 'next/link'
 import { useContext, type ComponentProps } from 'react'
 
-import { ExternalLink, PostLink } from '@/components/link-preview'
+import { ExternalLink, PageLink } from '@/components/link-preview'
 import { SITE_ORIGIN } from '@/lib/site'
 import { cn } from '@/lib/utils'
 
 import { useMdxContent } from './hooks/use-mdx-content'
-import { PostLinksContext } from './lib/post-links'
+import { PageLinksContext } from './lib/page-links-context'
 
 const COMPONENTS = { a: MdxLink, h1: 'h2' } as const
 const NEW_TAB = { target: '_blank', rel: 'noopener noreferrer' }
@@ -44,13 +44,13 @@ function OffsiteLink({ href, children, ...props }: LinkProps) {
 }
 
 function SiteLink({ href, ...props }: LinkProps) {
-  const post = useContext(PostLinksContext)[href]
-  if (!post) return <Link href={href} {...props} />
+  const page = useContext(PageLinksContext)[href]
+  if (!page) return <Link href={href} {...props} />
   return (
-    <PostLink
+    <PageLink
       href={href}
-      title={post.title}
-      subtitle={post.subtitle}
+      title={page.title}
+      subtitle={page.subtitle}
       {...props}
     />
   )

@@ -1,7 +1,8 @@
 import { writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 
-import { listPosts, type PostMeta } from '../../src/lib/posts.ts'
+import type { ContentMeta } from '../../src/lib/content.ts'
+import { listPosts } from '../../src/lib/posts.ts'
 import { postPath, SITE_ORIGIN, SITE_URL } from '../../src/lib/site.ts'
 
 const OUTPUT = join(process.cwd(), 'public', 'sitemap.xml')
@@ -19,19 +20,19 @@ function writeSitemap() {
   console.log(`sitemap.xml: ${entries.length} URL(s)`)
 }
 
-function homeEntry(posts: PostMeta[]): Entry {
+function homeEntry(posts: ContentMeta[]): Entry {
   const dates = [HOME_LASTMOD, ...posts.map(lastModified)]
   return { loc: SITE_URL, lastmod: dates.toSorted().at(-1) }
 }
 
-function postEntry(post: PostMeta): Entry {
+function postEntry(post: ContentMeta): Entry {
   return {
     loc: `${SITE_ORIGIN}${postPath(post.slug)}`,
     lastmod: lastModified(post),
   }
 }
 
-function lastModified(post: PostMeta) {
+function lastModified(post: ContentMeta) {
   return post.updated ?? post.date
 }
 

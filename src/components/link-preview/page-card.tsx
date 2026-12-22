@@ -1,4 +1,4 @@
-export function PostCard({
+export function PageCard({
   title,
   subtitle,
 }: {

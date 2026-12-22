@@ -1,16 +1,23 @@
 import type { GetStaticPropsContext, InferGetStaticPropsType } from 'next'
 
-import { Post } from '@/components/post'
-import { bundlePost } from '@/lib/post-bundle'
-import { listPosts } from '@/lib/posts'
+import { Article } from '@/components/article'
+import { bundleMdx } from '@/lib/mdx-bundle'
+import { collectPageLinks } from '@/lib/page-links'
+import { listPosts, readPost } from '@/lib/posts'
 import { postPath } from '@/lib/site'
 
 export default function ThoughtsPage({
   meta,
   code,
-  postLinks,
+  pageLinks,
 }: InferGetStaticPropsType<typeof getStaticProps>) {
-  return <Post meta={meta} code={code} postLinks={postLinks} />
+  return (
+    <Article
+      page={{ meta, path: postPath(meta.slug), schemaType: 'BlogPosting' }}
+      code={code}
+      pageLinks={pageLinks}
+    />
+  )
 }
 
 export function getStaticPaths() {
@@ -23,19 +30,12 @@ export function getStaticPaths() {
 export async function getStaticProps({
   params,
 }: GetStaticPropsContext<{ slug: string }>) {
+  const post = readPost(params.slug)
   return {
     props: {
-      ...(await bundlePost(params.slug)),
-      postLinks: collectPostLinks(),
+      meta: post.meta,
+      code: await bundleMdx(post),
+      pageLinks: collectPageLinks(),
     },
   }
-}
-
-function collectPostLinks() {
-  return Object.fromEntries(
-    listPosts().map(({ slug, title, subtitle }) => [
-      postPath(slug),
-      { title, subtitle },
-    ])
-  )
 }
