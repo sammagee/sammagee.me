@@ -21,7 +21,7 @@ export function Home({
   return (
     <>
       <HomeHead />
-      <SiteLayout fit>
+      <SiteLayout>
         <SiteHeader />
         <main>
           <WhoSection />
