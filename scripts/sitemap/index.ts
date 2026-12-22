@@ -1,11 +1,18 @@
 import { writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 
-import { listPosts, type PostMeta } from '../../src/lib/posts.ts'
-import { postPath, SITE_ORIGIN, SITE_URL } from '../../src/lib/site.ts'
+import type { ContentMeta } from '../../src/lib/content.ts'
+import { listPosts } from '../../src/lib/posts.ts'
+import { listProjects } from '../../src/lib/projects.ts'
+import {
+  postPath,
+  projectPath,
+  SITE_ORIGIN,
+  SITE_URL,
+} from '../../src/lib/site.ts'
 
 const OUTPUT = join(process.cwd(), 'public', 'sitemap.xml')
-const HOME_LASTMOD = '2026-10-18'
+const HOME_LASTMOD = '2026-12-22'
 
 interface Entry {
   loc: string
@@ -13,26 +20,32 @@ interface Entry {
 }
 
 function writeSitemap() {
-  const posts = listPosts().filter((post) => !post.draft)
-  const entries = [homeEntry(posts), ...posts.map(postEntry)]
+  const posts = listPosts().filter(isPublished)
+  const projects = listProjects().filter(isPublished)
+  const entries = [
+    homeEntry([...projects, ...posts]),
+    ...projects.map((project) => pageEntry(projectPath(project.slug), project)),
+    ...posts.map((post) => pageEntry(postPath(post.slug), post)),
+  ]
   writeFileSync(OUTPUT, sitemapXml(entries))
   console.log(`sitemap.xml: ${entries.length} URL(s)`)
 }
 
-function homeEntry(posts: PostMeta[]): Entry {
-  const dates = [HOME_LASTMOD, ...posts.map(lastModified)]
+function isPublished(page: ContentMeta) {
+  return !page.draft
+}
+
+function homeEntry(pages: ContentMeta[]): Entry {
+  const dates = [HOME_LASTMOD, ...pages.map(lastModified)]
   return { loc: SITE_URL, lastmod: dates.toSorted().at(-1) }
 }
 
-function postEntry(post: PostMeta): Entry {
-  return {
-    loc: `${SITE_ORIGIN}${postPath(post.slug)}`,
-    lastmod: lastModified(post),
-  }
+function pageEntry(path: string, page: ContentMeta): Entry {
+  return { loc: `${SITE_ORIGIN}${path}`, lastmod: lastModified(page) }
 }
 
-function lastModified(post: PostMeta) {
-  return post.updated ?? post.date
+function lastModified(page: ContentMeta) {
+  return page.updated ?? page.date
 }
 
 function sitemapXml(entries: Entry[]) {

@@ -1,6 +1,21 @@
 {
+  "https://extro.app": {
+    "title": "Extro",
+    "host": "extro.app",
+    "icon": "/link-icons/extro.app.png"
+  },
+  "https://github.com/krafted/pytho": {
+    "title": "krafted/pytho",
+    "host": "github.com",
+    "icon": null
+  },
   "https://github.com/sammagee": {
     "title": "@sammagee",
+    "host": "github.com",
+    "icon": null
+  },
+  "https://github.com/sammagee/extro": {
+    "title": "sammagee/extro",
     "host": "github.com",
     "icon": null
   },
@@ -8,6 +23,16 @@
     "title": "in/sammagee",
     "host": "linkedin.com",
     "icon": null
+  },
+  "https://pyodide.org": {
+    "title": "Pyodide",
+    "host": "pyodide.org",
+    "icon": "/link-icons/pyodide.org.ico"
+  },
+  "https://pytho.app": {
+    "title": "Pytho",
+    "host": "pytho.app",
+    "icon": "/link-icons/pytho.app.png"
   },
   "https://x.com/sammagee": {
     "title": "@sammagee",

@@ -5,7 +5,7 @@ import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/tooltip'
 
 import { ExternalCard } from './external-card'
 import { linkPreview } from './lib/previews'
-import { PostCard } from './post-card'
+import { PageCard } from './page-card'
 
 const NEW_TAB = { target: '_blank', rel: 'noopener noreferrer' }
 const CARD =
@@ -26,7 +26,7 @@ export function ExternalLink({ href, children, ...props }: AnchorProps) {
   )
 }
 
-export function PostLink({
+export function PageLink({
   href,
   title,
   subtitle,
@@ -39,7 +39,7 @@ export function PostLink({
         {children}
       </TooltipTrigger>
       <TooltipContent className={CARD}>
-        <PostCard title={title} subtitle={subtitle} />
+        <PageCard title={title} subtitle={subtitle} />
       </TooltipContent>
     </Tooltip>
   )

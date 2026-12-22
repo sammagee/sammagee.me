@@ -2,34 +2,39 @@ import { ViewTransition } from 'react'
 
 import { Masthead } from '@/components/masthead'
 import { SiteLayout } from '@/components/site-layout'
-import type { BundledPost } from '@/lib/post-bundle'
-import { JOB_TITLE, NAME, postTitleTransition } from '@/lib/site'
+import { JOB_TITLE, NAME, titleTransition } from '@/lib/site'
 
+import { ArticleHead } from './article-head'
 import { BackLink } from './back-link'
-import { PostLinksContext, type PostSummary } from './lib/post-links'
+import type { ArticlePage } from './lib/metadata'
+import { PageLinksContext, type PageLinks } from './lib/page-links-context'
 import { MdxContent } from './mdx-content'
-import { PostHead } from './post-head'
 
-export function Post({
-  meta,
+export function Article({
+  page,
   code,
-  postLinks,
-}: BundledPost & { postLinks: Record<string, PostSummary> }) {
+  pageLinks,
+}: {
+  page: ArticlePage
+  code: string
+  pageLinks: PageLinks
+}) {
+  const { meta, path } = page
   return (
     <>
-      <PostHead meta={meta} />
+      <ArticleHead page={page} />
       <SiteLayout>
         <header className="relative mb-21 md:mb-14">
           <BackLink />
-          <ViewTransition name={postTitleTransition(meta.slug)}>
+          <ViewTransition name={titleTransition(path)}>
             <Masthead title={meta.title} subtitle={meta.subtitle} />
           </ViewTransition>
         </header>
         <main>
           <article className="post-body text-gray-1100">
-            <PostLinksContext.Provider value={postLinks}>
+            <PageLinksContext.Provider value={pageLinks}>
               <MdxContent code={code} />
-            </PostLinksContext.Provider>
+            </PageLinksContext.Provider>
           </article>
         </main>
         <footer className="mt-21 md:mt-14">

@@ -1,7 +1,7 @@
 import { existsSync } from 'node:fs'
 import { dirname, join, normalize } from 'node:path'
 
-import { postFolder } from './posts.ts'
+import { contentFolder } from './content.ts'
 import type { Issue, SourceFile } from './types.ts'
 
 const ALIAS = '@/'
@@ -27,7 +27,7 @@ export function checkImports(root: string, files: SourceFile[]): Issue[] {
   const edges = files.flatMap((file) => edgesOf(root, file))
   return [
     ...edges.flatMap(encapsulationIssues),
-    ...edges.flatMap(postImportIssues),
+    ...edges.flatMap(contentImportIssues),
     ...files.flatMap((file) => ownershipIssues(file, edges)),
   ]
 }
@@ -85,14 +85,14 @@ function privateImportIssue(edge: Edge, folder: string): Issue {
   }
 }
 
-function postImportIssues(edge: Edge): Issue[] {
-  const folder = postFolder(edge.target)
-  return folder && postFolder(edge.from.path) !== folder
+function contentImportIssues(edge: Edge): Issue[] {
+  const folder = contentFolder(edge.target)
+  return folder && contentFolder(edge.from.path) !== folder
     ? [
         {
           file: edge.from.path,
           line: edge.line,
-          message: `${edge.target} belongs to ${folder}; only that post may import it`,
+          message: `${edge.target} belongs to ${folder}; only files in that folder may import it`,
         },
       ]
     : []

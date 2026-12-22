@@ -32,3 +32,12 @@ pnpm install; pnpm dev
 4. Run `pnpm dev` and open `/thoughts/<slug>`. Drafts show locally and on preview deploys; remove `draft: true` to publish.
 
 Headings, lists, tables, code blocks (with syntax highlighting), images, footnotes and the rest of Markdown/GFM are styled out of the box. After adding an external link, run `pnpm link-previews` and commit the updated `link-previews.json` and `public/link-icons/` so its tooltip has a title and favicon.
+
+### 🛠️ Adding a project
+
+Projects work like posts, but live in `src/projects/<slug>/project.mdx` and show at `/work/<slug>`. On top of a post's frontmatter they need:
+
+- `context`: the gray text beside the title on the home page (a company, or `Side project`)
+- `order`: a number that sets the position in the Work list, lowest first
+
+Save screenshots as WebP in `public/images/work/`.
