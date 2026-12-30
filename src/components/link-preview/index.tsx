@@ -19,7 +19,7 @@ export function ExternalLink({ href, children, ...props }: AnchorProps) {
       <TooltipTrigger render={<a href={href} {...NEW_TAB} {...props} />}>
         {children}
       </TooltipTrigger>
-      <TooltipContent className={CARD}>
+      <TooltipContent className={`${CARD} [--glass-blur:8px]`}>
         <ExternalCard preview={linkPreview(href)} />
       </TooltipContent>
     </Tooltip>
