@@ -11,8 +11,6 @@ import { ProjectCard } from './project-card'
 const NEW_TAB = { target: '_blank', rel: 'noopener noreferrer' }
 const CARD =
   'max-w-80 rounded-[0.875rem] px-3 py-2.5 supports-[corner-shape:squircle]:rounded-[1.25rem] supports-[corner-shape:squircle]:[corner-shape:squircle]'
-const PROJECT_POSITIONER =
-  'grid items-end [--project-image-width:min(17rem,calc(100vw-3rem))] before:col-start-1 before:row-start-1 before:box-content before:aspect-[1200/630] before:w-(--project-image-width) before:pt-12 data-[side=bottom]:items-start [&>[data-slot=tooltip-content]]:col-start-1 [&>[data-slot=tooltip-content]]:row-start-1'
 
 type AnchorProps = ComponentProps<'a'> & { href: string }
 
@@ -27,18 +25,21 @@ export function ExternalLink({
       <TooltipTrigger render={<a href={href} {...NEW_TAB} {...props} />}>
         {children}
       </TooltipTrigger>
-      <TooltipContent
-        positionerClassName={previewImage ? PROJECT_POSITIONER : undefined}
-        className={`${CARD} [--glass-blur:8px]`}
-      >
-        {previewImage ? (
+      {previewImage ? (
+        <TooltipContent
+          surface="custom"
+          data-slot="tooltip-content"
+          className="group grid items-end justify-items-center text-sm font-medium text-gray-1200 transition-opacity duration-150 [--glass-blur:8px] data-ending-style:opacity-0 data-[side=bottom]:items-start motion-reduce:transition-none"
+        >
           <ProjectCard key={previewImage} image={previewImage}>
             {children}
           </ProjectCard>
-        ) : (
+        </TooltipContent>
+      ) : (
+        <TooltipContent className={`${CARD} [--glass-blur:8px]`}>
           <ExternalCard preview={linkPreview(href)} />
-        )}
-      </TooltipContent>
+        </TooltipContent>
+      )}
     </Tooltip>
   )
 }

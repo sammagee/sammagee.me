@@ -1,7 +1,5 @@
 import { Tooltip as TooltipPrimitive } from '@base-ui/react/tooltip'
-import { useContext, useState } from 'react'
-
-import { cn } from '@/lib/utils'
+import { useContext, useState, type ReactNode } from 'react'
 
 import { GlassPopup } from './glass-popup'
 import { useDragReveal } from './hooks/use-drag-reveal'
@@ -15,6 +13,8 @@ import {
   type PositionProps,
 } from './lib/position'
 import { RevealContext } from './lib/reveal-context'
+
+export { GlassPanel } from './glass-panel'
 
 export function Tooltip({
   trackCursorAxis,
@@ -76,14 +76,26 @@ export function TooltipContent({
   sideOffset,
   align,
   alignOffset,
-  positionerClassName,
+  surface = 'glass',
   ...props
 }: TooltipPrimitive.Popup.Props &
-  PositionProps & { positionerClassName?: string }) {
+  PositionProps & { surface?: 'glass' | 'custom' }) {
+  const Popup = surface === 'glass' ? GlassPopup : TooltipPrimitive.Popup
+  return (
+    <TooltipPositioner {...{ side, sideOffset, align, alignOffset }}>
+      <Popup {...props} />
+    </TooltipPositioner>
+  )
+}
+
+function TooltipPositioner({
+  children,
+  ...options
+}: PositionProps & { children: ReactNode }) {
   const { point } = useContext(RevealContext)
   const position = {
     ...POSITION_DEFAULTS,
-    ...definedOnly({ side, sideOffset, align, alignOffset }),
+    ...definedOnly(options),
   }
 
   return (
@@ -96,12 +108,9 @@ export function TooltipContent({
           point ? TOUCH_SIDE_OFFSET_PX : cursorSideOffset(position.sideOffset)
         }
         anchor={anchorAt(point)}
-        className={cn(
-          'isolate z-50 transition-[top,left] duration-100 ease-out motion-reduce:transition-none',
-          positionerClassName
-        )}
+        className="isolate z-50 transition-[top,left] duration-100 ease-out motion-reduce:transition-none"
       >
-        <GlassPopup {...props} />
+        {children}
       </TooltipPrimitive.Positioner>
     </TooltipPrimitive.Portal>
   )
