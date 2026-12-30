@@ -7,7 +7,7 @@ export function useLiquidGlass(el: HTMLElement | null) {
   const supported = useSvgBackdropSupport()
   const size = useSize(el)
   if (!supported || !hasArea(size)) return null
-  const backdrop = `url(#${id}) blur(0.4px) saturate(1.8)`
+  const backdrop = `url(#${id}) blur(var(--glass-blur, 0.4px)) saturate(1.8)`
   return {
     id,
     size,
