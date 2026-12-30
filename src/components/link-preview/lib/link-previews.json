@@ -1,4 +1,9 @@
 {
+  "https://extro.app": {
+    "title": "Extro — Browse and save your iPhone backup",
+    "host": "extro.app",
+    "icon": "/link-icons/extro.app.png"
+  },
   "https://github.com/sammagee": {
     "title": "@sammagee",
     "host": "github.com",
@@ -8,6 +13,11 @@
     "title": "in/sammagee",
     "host": "linkedin.com",
     "icon": null
+  },
+  "https://pytho.app": {
+    "title": "Pytho",
+    "host": "pytho.app",
+    "icon": "/link-icons/pytho.app.png"
   },
   "https://x.com/sammagee": {
     "title": "@sammagee",
