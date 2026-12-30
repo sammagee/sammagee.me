@@ -9,6 +9,11 @@
     "host": "github.com",
     "icon": null
   },
+  "https://kit.krafted.dev": {
+    "title": "Kit — UI components for humans and agents",
+    "host": "kit.krafted.dev",
+    "icon": "/link-icons/kit.krafted.dev.svg"
+  },
   "https://linkedin.com/in/sammagee": {
     "title": "in/sammagee",
     "host": "linkedin.com",

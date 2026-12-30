@@ -9,6 +9,17 @@ export function LabsSection() {
       <ul className="flex flex-col gap-3">
         <li>
           <ExternalLink
+            href="https://kit.krafted.dev"
+            previewImage="/images/labs/kit.png"
+          >
+            Kit
+          </ExternalLink>
+          <p className="text-gray-1100">
+            Build accessible interfaces for humans and agents.
+          </p>
+        </li>
+        <li>
+          <ExternalLink
             href="https://pytho.app"
             previewImage="/images/labs/pytho.jpg"
           >
