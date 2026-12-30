@@ -15,7 +15,7 @@ export function LabsSection() {
             Kit
           </ExternalLink>
           <p className="text-gray-1100">
-            Build accessible interfaces for humans and agents.
+            Accessible design system for humans and agents.
           </p>
         </li>
         <li>
