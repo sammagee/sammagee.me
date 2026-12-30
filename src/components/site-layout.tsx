@@ -22,7 +22,7 @@ export function SiteLayout({
         <ThemeSurface
           className={cn(
             'min-h-svh min-[440px]:py-24 sm:py-44 md:py-[14.75rem]',
-            fit ? 'flex flex-col justify-center py-8' : 'py-[7.4375rem]'
+            fit ? 'flex flex-col justify-center pt-16 pb-8' : 'py-[7.4375rem]'
           )}
         >
           <ViewTransition name="site-content">
