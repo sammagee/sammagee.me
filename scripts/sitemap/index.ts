@@ -5,7 +5,7 @@ import { listPosts, type PostMeta } from '../../src/lib/posts.ts'
 import { postPath, SITE_ORIGIN, SITE_URL } from '../../src/lib/site.ts'
 
 const OUTPUT = join(process.cwd(), 'public', 'sitemap.xml')
-const HOME_LASTMOD = '2026-10-18'
+const HOME_LASTMOD = '2026-12-29'
 
 interface Entry {
   loc: string
