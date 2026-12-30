@@ -8,13 +8,23 @@ export function LabsSection() {
       </h2>
       <ul className="flex flex-col gap-3">
         <li>
-          <ExternalLink href="https://pytho.app">Pytho</ExternalLink>
+          <ExternalLink
+            href="https://pytho.app"
+            previewImage="/images/labs/pytho.jpg"
+          >
+            Pytho
+          </ExternalLink>
           <p className="text-gray-1100">
             Write, run, and share Python in your browser.
           </p>
         </li>
         <li>
-          <ExternalLink href="https://extro.app">Extro</ExternalLink>
+          <ExternalLink
+            href="https://extro.app"
+            previewImage="/images/labs/extro.jpg"
+          >
+            Extro
+          </ExternalLink>
           <p className="text-gray-1100">
             Browse and save what matters from an iPhone backup.
           </p>
