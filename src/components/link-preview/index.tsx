@@ -29,7 +29,7 @@ export function ExternalLink({
         <TooltipContent
           surface="custom"
           data-slot="tooltip-content"
-          className="group grid items-end justify-items-center text-sm font-medium text-gray-1200 transition-opacity duration-150 [--glass-blur:8px] data-ending-style:opacity-0 data-[side=bottom]:items-start motion-reduce:transition-none"
+          className="group pointer-events-none text-sm font-medium text-gray-1200 [--glass-blur:8px]"
         >
           <ProjectCard key={previewImage} image={previewImage}>
             {children}
