@@ -92,7 +92,7 @@ export function TooltipContent({
           point ? TOUCH_SIDE_OFFSET_PX : cursorSideOffset(position.sideOffset)
         }
         anchor={anchorAt(point)}
-        className="isolate z-50 transition-[top,left] duration-100 ease-out motion-reduce:transition-none"
+        className="isolate z-50 transition-[top,left] duration-100 ease-out has-[[data-loaded=true]]:transition-[left] motion-reduce:transition-none"
       >
         <GlassPopup {...props} />
       </TooltipPrimitive.Positioner>
